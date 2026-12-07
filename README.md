@@ -1,32 +1,26 @@
-# RPG MV Player
+# Curious Tales of Yaezujima (pemutar Android)
 
-Aplikasi Android sederhana untuk menjalankan game RPG Maker MV langsung dari folder di HP,
-tanpa build ulang per game. Repo ini hanya berisi kode aplikasi, tidak ada aset game.
+Aplikasi Android khusus untuk menjalankan game RPG Maker MV ini. Nama dan icon aplikasi
+mengikuti game. File game tidak ada di dalam APK, kamu install sendiri dari ZIP atau folder.
 
 ## Cara pakai
-1. Salin folder game ke HP (misalnya `Games/Endless Summer`). Folder harus berisi
-   `index.html`, atau punya subfolder `www/index.html`.
-2. Buka aplikasi, beri izin "Akses semua file" (Android 11 ke atas).
-3. Tekan **Tambah game**, pilih foldernya, lalu tekan nama game untuk bermain.
+1. Pasang APK, lalu buka aplikasinya.
+2. Tekan **Install dari ZIP** (ZIP game) atau **Install dari folder** (folder game, boleh
+   folder induk yang berisi `www`). Game disalin ke penyimpanan aplikasi, tidak perlu izin
+   akses semua file.
+3. Tekan **Mainkan**.
 
-Kontrol: sentuh = klik, tahan = klik kanan/menu cheat, tombol Back = Escape (menu),
-tahan Back = keluar dari game.
-
-Catatan: Android tidak mengizinkan memilih root penyimpanan atau folder Download itu sendiri,
-pilih subfolder di dalamnya.
+## Kontrol
+- Analog kiri = tombol panah (4 arah)
+- A = Enter (OK), B = Escape (batal/menu), Dash = Shift, Q/W = PageUp/PageDown
+- Tombol **UI** di pojok kanan atas menyembunyikan/menampilkan kontrol layar
+- Sentuh layar tetap bisa dipakai seperti biasa
+- Tombol Back = Escape, tahan Back = keluar dari game
 
 ## Build
-Push ke GitHub, buka tab Actions, jalankan **Build Player APK**, lalu unduh
-`app-debug.apk` dari Artifacts. Atau lokal dengan Android Studio / `gradle assembleDebug`
-(JDK 17, Gradle 8.7+).
+Push ke GitHub, buka tab Actions, jalankan **Build Player APK**, lalu unduh `app-debug.apk`
+dari Artifacts. Lokal: `gradle assembleDebug` (JDK 17, Gradle 8.7+).
 
-## Cara kerja
-Game dimuat di WebView lewat `https://g<id>.rpgplayer.local/`. File dibaca langsung dari
-folder game (dengan dukungan header Range untuk audio/video). Tiap game punya origin sendiri,
-jadi save (localStorage) tidak tercampur antar game.
-
-## Batasan
-- Tidak ada tombol virtual (Shift, dan sebagainya). Game/plugin yang butuh keyboard tertentu
-  tidak bisa dipakai penuh.
-- Game yang bergantung pada fitur NW.js (`require`, `fs`, `nw.gui`) tidak jalan.
-- Save PC (`*.rpgsave`) tidak otomatis dibaca; save di aplikasi ini disimpan di penyimpanan WebView.
+## Catatan
+- Save game disimpan di penyimpanan WebView (per aplikasi), bukan di folder game.
+- Game yang bergantung pada NW.js (`require`, `fs`, `nw.gui`) tidak jalan.
